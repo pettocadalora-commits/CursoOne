@@ -18,7 +18,7 @@ Tudo o que foi produzido na conversa de 26/11/2026: os infográficos dos 3 níve
 
 - Canvas com os 3 infográficos: https://claude.ai/artifact/Wbp3kiJ6njHBGQsSGSUGFc
 - Whiteboard do mapa da coleção: https://claude.ai/artifact/7XymrwW1FbRZQ5axPx6aUr
-- Repositório: https://github.com/pettocadalora-commits/CursoOne (conectado ao Claude pela conta GitHub `cadalora99`)
+- Repositório: https://github.com/pettocadalora-commits/CursoOne (mantido localmente pelo Claude Code; novidades das conversas no Claude entram em `06-documentacao/`)
 
 ## Como usar o script `render.js`
 

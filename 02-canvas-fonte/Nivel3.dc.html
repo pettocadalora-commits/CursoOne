@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Construindo com Claude</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A3FA8}a:hover{color:#8E3412}
+ul{margin:0;padding:0;list-style:none}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2520px; box-sizing: border-box; padding: 56px 64px; background: #F6F4EF; color: #17191E; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; border-bottom: 2px solid #17191E; padding-bottom: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #4A3FA8">Nível 3 · Avançado · Da API ao agente em produção</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 76px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">Construindo com Claude</h1>
+<p style="margin: 0; font-size: 20px; color: #4A4E57">8 módulos · 40 lições · sistemas e agentes sobre a API</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #4A4E57; min-width: 300px">
+<p style="margin: 0; font-weight: 600; color: #17191E">Trilha técnica</p>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #5B4FC4"></span><span><b style="color: #17191E">Pré-requisitos</b> · Nível 2 + Python ou JavaScript</span></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #5B4FC4"></span><span><b style="color: #17191E">Recomendado</b> · noções de API e Git</span></div>
+</div>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{modules}}" as="m" hint-placeholder-count="8">
+<article style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #17191E">{{m.num}}</span>
+<div style="display: flex; gap: 6px">
+<sc-if value="{{m.biz}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #FBE9E1; color: #9A3A15">Negócio</span></sc-if>
+<sc-if value="{{m.tech}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #E3EAF7; color: #234786">Técnica</span></sc-if>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.15">{{m.title}}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4E57">{{m.goal}}</p>
+</div>
+<ul style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #ECE8E0; padding-top: 12px; flex-grow: 1">
+<sc-for list="{{m.lessons}}" as="l" hint-placeholder-count="5">
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">{{l.n}}</span><span>{{l.t}}</span></li>
+</sc-for>
+</ul>
+<div style="background: #17191E; color: #F6F4EF; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B0F5">Entrega</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 500">{{m.deliver}}</span>
+</div>
+</article>
+</sc-for>
+</section>
+
+<section style="background: #17191E; color: #F6F4EF; border-radius: 16px; padding: 26px 32px; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Do protótipo à produção</h3>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{flow}}" as="f" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 3px solid #7B6FE0; padding-top: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #B9B0F5">{{f.n}}</span>
+<span style="font-size: 17px; font-weight: 600">{{f.t}}</span>
+<span style="font-size: 13px; line-height: 1.4; color: #C9CCD2">{{f.d}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Anatomia de um prompt de sistema</h3>
+<ul style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4">
+<li><b>Identidade</b> · papel e público</li>
+<li><b>Objetivo</b> · o que é sucesso</li>
+<li><b>Regras</b> · limites e prioridades</li>
+<li><b>Ferramentas</b> · quando usar cada uma</li>
+<li><b>Formato</b> · estrutura da saída</li>
+</ul>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #4A4E57; background: #F6F4EF; border-radius: 8px; padding: 10px 12px">“Você é o agente de conciliação. Consulte o SAP antes de concluir. Nunca altere lançamentos: proponha e peça aprovação.”</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Recursos que você vai usar</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{features}}" as="r" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid #ECE8E0; border-radius: 8px; padding: 8px 10px">
+<span style="font-size: 14px; font-weight: 600">{{r.t}}</span>
+<span style="font-size: 12px; line-height: 1.35; color: #5B5F68">{{r.d}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Antes de ir para produção</h3>
+<ul style="display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.4">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M20 6 9 17l-5-5"></path></svg><span>{{c}}</span></li>
+</sc-for>
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Erros comuns</h3>
+<ul style="display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.4">
+<sc-for list="{{mistakes}}" as="e" hint-placeholder-count="6">
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A3FA8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>{{e}}</span></li>
+</sc-for>
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Arquitetura de um agente</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4">
+<sc-for list="{{auto}}" as="a" hint-placeholder-count="6">
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 99px; background: #E3EAF7; color: #234786; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{a.n}}</span><span>{{a.t}}</span></li>
+</sc-for>
+</ol>
+</div>
+
+<div style="background: #4A3FA8; color: #FFFFFF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Projeto do nível</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Transforme a ferramenta do Nível 2 num agente: ele recebe o pedido, consulta os sistemas, executa e reporta, com evals, logs e aprovação humana nas etapas críticas.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; font-weight: 600">Critério de sucesso: as métricas mostram ganho real e toda ação fica registrada.</p>
+</div>
+</section>
+
+<footer style="display: flex; justify-content: space-between; border-top: 1px solid #D9D4C9; padding-top: 16px; font-size: 13px; color: #5B5F68">
+<span>Ritmo sugerido: 1 módulo a cada 1 ou 2 semanas</span>
+<span>Pré-requisito: Nível 2 + Python ou JavaScript básico</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const L = (num, arr) => arr.map((t, i) => ({ n: num + '.' + (i + 1), t }));
+    const modules = [{"num": "01", "title": "API e SDKs", "biz": false, "tech": true, "goal": "Chamar o Claude pelo código, com controle total.", "lessons": [{"n": "1.1", "t": "Chaves, modelos e primeiros pedidos"}, {"n": "1.2", "t": "SDK em Python e TypeScript"}, {"n": "1.3", "t": "Mensagens, papéis e streaming"}, {"n": "1.4", "t": "Imagens, PDFs e arquivos"}, {"n": "1.5", "t": "Erros, limites e novas tentativas"}], "deliver": "Um serviço que resume documentos via API"}, {"num": "02", "title": "Engenharia de contexto", "biz": false, "tech": true, "goal": "Decidir o que entra no contexto, em que ordem e por quê.", "lessons": [{"n": "2.1", "t": "Prompts de sistema eficazes"}, {"n": "2.2", "t": "Saídas estruturadas (JSON)"}, {"n": "2.3", "t": "Contexto longo e recuperação (RAG)"}, {"n": "2.4", "t": "Memória entre sessões"}, {"n": "2.5", "t": "Compactar conversas longas"}], "deliver": "Um prompt de sistema versionado e testado"}, {"num": "03", "title": "Ferramentas e MCP", "biz": false, "tech": true, "goal": "Dar ao Claude ações reais sobre seus sistemas.", "lessons": [{"n": "3.1", "t": "Uso de ferramentas (tool use)"}, {"n": "3.2", "t": "Desenhar boas ferramentas"}, {"n": "3.3", "t": "Criar um servidor MCP"}, {"n": "3.4", "t": "Autenticação e escopo"}, {"n": "3.5", "t": "Publicar para a equipe"}], "deliver": "Um servidor MCP para um sistema interno"}, {"num": "04", "title": "Agentes", "biz": false, "tech": true, "goal": "Construir agentes que planejam, agem e se corrigem.", "lessons": [{"n": "4.1", "t": "O laço: pensar, agir, observar"}, {"n": "4.2", "t": "Agent SDK na prática"}, {"n": "4.3", "t": "Subagentes e divisão de trabalho"}, {"n": "4.4", "t": "Pontos de aprovação humana"}, {"n": "4.5", "t": "Quando não usar um agente"}], "deliver": "Um agente que executa um processo inteiro"}, {"num": "05", "title": "Avaliações e testes", "biz": false, "tech": true, "goal": "Saber, com números, se uma mudança melhorou ou piorou.", "lessons": [{"n": "5.1", "t": "Montar casos de teste"}, {"n": "5.2", "t": "Notas automáticas e por modelo"}, {"n": "5.3", "t": "Testes de regressão"}, {"n": "5.4", "t": "Comparar modelos e prompts"}, {"n": "5.5", "t": "Monitorar em produção"}], "deliver": "Evals rodando a cada mudança"}, {"num": "06", "title": "Custo e desempenho", "biz": false, "tech": true, "goal": "Entregar rápido e barato sem perder qualidade.", "lessons": [{"n": "6.1", "t": "O modelo certo para cada tarefa"}, {"n": "6.2", "t": "Cache de prompt"}, {"n": "6.3", "t": "Processamento em lote"}, {"n": "6.4", "t": "Latência e streaming"}, {"n": "6.5", "t": "Orçamento e alertas de gasto"}], "deliver": "Um relatório de custo por tarefa"}, {"num": "07", "title": "Segurança e governança", "biz": false, "tech": true, "goal": "Proteger dados, sistemas e pessoas.", "lessons": [{"n": "7.1", "t": "Injeção de prompt e defesas"}, {"n": "7.2", "t": "LGPD e dados pessoais"}, {"n": "7.3", "t": "Menor privilégio para agentes"}, {"n": "7.4", "t": "Registros de auditoria"}, {"n": "7.5", "t": "Políticas de uso na empresa"}], "deliver": "Uma revisão de segurança do seu agente"}, {"num": "08", "title": "Projeto: agente em produção", "biz": false, "tech": true, "goal": "Levar um agente do protótipo ao uso diário.", "lessons": [{"n": "8.1", "t": "Arquitetura e implantação"}, {"n": "8.2", "t": "Observabilidade e logs"}, {"n": "8.3", "t": "Plano de incidentes"}, {"n": "8.4", "t": "Melhoria contínua com evals"}, {"n": "8.5", "t": "Apresentar resultados ao negócio"}], "deliver": "Um agente em produção, medido e seguro"}];
+    const flow = [{"n": "01", "t": "Prototipar", "d": "Prompt e ferramentas mínimos."}, {"n": "02", "t": "Medir", "d": "Evals antes de otimizar."}, {"n": "03", "t": "Proteger", "d": "Segurança e limites."}, {"n": "04", "t": "Otimizar", "d": "Modelo, cache e lote."}, {"n": "05", "t": "Implantar", "d": "Logs, alertas e aprovações."}, {"n": "06", "t": "Evoluir", "d": "Cada falha vira um teste."}];
+    const features = [{"t": "Messages API", "d": "A base de tudo"}, {"t": "Tool use", "d": "Ações em sistemas"}, {"t": "MCP", "d": "Integrações padronizadas"}, {"t": "Agent SDK", "d": "Agentes completos"}, {"t": "Saídas estruturadas", "d": "JSON confiável"}, {"t": "Cache de prompt", "d": "Menos custo e latência"}, {"t": "Batch", "d": "Grande volume, menor custo"}, {"t": "Evals", "d": "Qualidade medida"}];
+    const checks = ["As evals passam acima da meta?", "Ações irreversíveis pedem aprovação?", "Conteúdo externo é tratado como dado, não como ordem?", "O custo por tarefa cabe no orçamento?", "Os logs permitem refazer cada decisão?"];
+    const mistakes = ["Agente onde um script resolve", "Otimizar sem medir antes", "Ferramentas vagas ou sobrepostas", "Confiar em texto vindo de fora", "Permissões amplas demais", "Ir para produção sem logs"];
+    const auto = [{"n": "1", "t": "Entrada: pedido, evento ou agenda"}, {"n": "2", "t": "Contexto: prompt de sistema e memória"}, {"n": "3", "t": "Planejamento pelo modelo"}, {"n": "4", "t": "Ações via ferramentas e MCP"}, {"n": "5", "t": "Verificação e aprovação humana"}, {"n": "6", "t": "Saída, logs e métricas"}];
+    return { modules, flow, features, checks, mistakes, auto };
+  }
+}
+</script>
+</body>
+</html>

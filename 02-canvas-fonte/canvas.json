@@ -1,0 +1,58 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Artboard-qmix.dc.html": {
+      "h": 600,
+      "handmade": true,
+      "title": "Artboard 1",
+      "w": 800,
+      "x": 0,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 2520,
+      "title": "Nível 1 · Claude na Prática",
+      "w": 1440,
+      "x": 880,
+      "y": 0
+    },
+    "Nivel2.dc.html": {
+      "h": 2520,
+      "title": "Nível 2 · Claude no Trabalho",
+      "w": 1440,
+      "x": 2400,
+      "y": 0
+    },
+    "Nivel3.dc.html": {
+      "h": 2520,
+      "title": "Nível 3 · Construindo com Claude",
+      "w": 1440,
+      "x": 3920,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-26T09:24:05.670Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {},
+  "notes": {
+    "colecao": {
+      "x": 880,
+      "y": -300,
+      "text": "Coleção Claude · 3 níveis",
+      "kind": "title1",
+      "maxW": 4480
+    }
+  },
+  "order": [
+    "Artboard-qmix.dc.html",
+    "Main.dc.html",
+    "Nivel2.dc.html",
+    "Nivel3.dc.html"
+  ],
+  "pages": [],
+  "title": "Curso Claude na Prática"
+}

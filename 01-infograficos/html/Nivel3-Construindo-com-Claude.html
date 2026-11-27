@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construindo com Claude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A3FA8}a:hover{color:#8E3412}
+ul{margin:0;padding:0;list-style:none}
+</style>
+</head>
+<body>
+<div style="width: 1440px; height: 2520px; box-sizing: border-box; padding: 56px 64px; background: #F6F4EF; color: #17191E; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; border-bottom: 2px solid #17191E; padding-bottom: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #4A3FA8">Nível 3 · Avançado · Da API ao agente em produção</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 76px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">Construindo com Claude</h1>
+<p style="margin: 0; font-size: 20px; color: #4A4E57">8 módulos · 40 lições · sistemas e agentes sobre a API</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #4A4E57; min-width: 300px">
+<p style="margin: 0; font-weight: 600; color: #17191E">Trilha técnica</p>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #5B4FC4"></span><span><b style="color: #17191E">Pré-requisitos</b> · Nível 2 + Python ou JavaScript</span></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #5B4FC4"></span><span><b style="color: #17191E">Recomendado</b> · noções de API e Git</span></div>
+</div>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+
+<article style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #17191E">01</span>
+<div style="display: flex; gap: 6px">
+
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #E3EAF7; color: #234786">Técnica</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.15">API e SDKs</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4E57">Chamar o Claude pelo código, com controle total.</p>
+</div>
+<ul style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #ECE8E0; padding-top: 12px; flex-grow: 1">
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">1.1</span><span>Chaves, modelos e primeiros pedidos</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">1.2</span><span>SDK em Python e TypeScript</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">1.3</span><span>Mensagens, papéis e streaming</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">1.4</span><span>Imagens, PDFs e arquivos</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">1.5</span><span>Erros, limites e novas tentativas</span></li>
+
+</ul>
+<div style="background: #17191E; color: #F6F4EF; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B0F5">Entrega</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 500">Um serviço que resume documentos via API</span>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #17191E">02</span>
+<div style="display: flex; gap: 6px">
+
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #E3EAF7; color: #234786">Técnica</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.15">Engenharia de contexto</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4E57">Decidir o que entra no contexto, em que ordem e por quê.</p>
+</div>
+<ul style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #ECE8E0; padding-top: 12px; flex-grow: 1">
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">2.1</span><span>Prompts de sistema eficazes</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">2.2</span><span>Saídas estruturadas (JSON)</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">2.3</span><span>Contexto longo e recuperação (RAG)</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">2.4</span><span>Memória entre sessões</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">2.5</span><span>Compactar conversas longas</span></li>
+
+</ul>
+<div style="background: #17191E; color: #F6F4EF; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B0F5">Entrega</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 500">Um prompt de sistema versionado e testado</span>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #17191E">03</span>
+<div style="display: flex; gap: 6px">
+
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #E3EAF7; color: #234786">Técnica</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.15">Ferramentas e MCP</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4E57">Dar ao Claude ações reais sobre seus sistemas.</p>
+</div>
+<ul style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #ECE8E0; padding-top: 12px; flex-grow: 1">
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">3.1</span><span>Uso de ferramentas (tool use)</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">3.2</span><span>Desenhar boas ferramentas</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">3.3</span><span>Criar um servidor MCP</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">3.4</span><span>Autenticação e escopo</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">3.5</span><span>Publicar para a equipe</span></li>
+
+</ul>
+<div style="background: #17191E; color: #F6F4EF; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B0F5">Entrega</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 500">Um servidor MCP para um sistema interno</span>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #17191E">04</span>
+<div style="display: flex; gap: 6px">
+
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #E3EAF7; color: #234786">Técnica</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.15">Agentes</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4E57">Construir agentes que planejam, agem e se corrigem.</p>
+</div>
+<ul style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #ECE8E0; padding-top: 12px; flex-grow: 1">
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">4.1</span><span>O laço: pensar, agir, observar</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">4.2</span><span>Agent SDK na prática</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">4.3</span><span>Subagentes e divisão de trabalho</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">4.4</span><span>Pontos de aprovação humana</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">4.5</span><span>Quando não usar um agente</span></li>
+
+</ul>
+<div style="background: #17191E; color: #F6F4EF; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B0F5">Entrega</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 500">Um agente que executa um processo inteiro</span>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #17191E">05</span>
+<div style="display: flex; gap: 6px">
+
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #E3EAF7; color: #234786">Técnica</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.15">Avaliações e testes</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4E57">Saber, com números, se uma mudança melhorou ou piorou.</p>
+</div>
+<ul style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #ECE8E0; padding-top: 12px; flex-grow: 1">
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">5.1</span><span>Montar casos de teste</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">5.2</span><span>Notas automáticas e por modelo</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">5.3</span><span>Testes de regressão</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">5.4</span><span>Comparar modelos e prompts</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">5.5</span><span>Monitorar em produção</span></li>
+
+</ul>
+<div style="background: #17191E; color: #F6F4EF; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B0F5">Entrega</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 500">Evals rodando a cada mudança</span>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #17191E">06</span>
+<div style="display: flex; gap: 6px">
+
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #E3EAF7; color: #234786">Técnica</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.15">Custo e desempenho</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4E57">Entregar rápido e barato sem perder qualidade.</p>
+</div>
+<ul style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #ECE8E0; padding-top: 12px; flex-grow: 1">
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">6.1</span><span>O modelo certo para cada tarefa</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">6.2</span><span>Cache de prompt</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">6.3</span><span>Processamento em lote</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">6.4</span><span>Latência e streaming</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">6.5</span><span>Orçamento e alertas de gasto</span></li>
+
+</ul>
+<div style="background: #17191E; color: #F6F4EF; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B0F5">Entrega</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 500">Um relatório de custo por tarefa</span>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #17191E">07</span>
+<div style="display: flex; gap: 6px">
+
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #E3EAF7; color: #234786">Técnica</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.15">Segurança e governança</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4E57">Proteger dados, sistemas e pessoas.</p>
+</div>
+<ul style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #ECE8E0; padding-top: 12px; flex-grow: 1">
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">7.1</span><span>Injeção de prompt e defesas</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">7.2</span><span>LGPD e dados pessoais</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">7.3</span><span>Menor privilégio para agentes</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">7.4</span><span>Registros de auditoria</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">7.5</span><span>Políticas de uso na empresa</span></li>
+
+</ul>
+<div style="background: #17191E; color: #F6F4EF; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B0F5">Entrega</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 500">Uma revisão de segurança do seu agente</span>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #17191E">08</span>
+<div style="display: flex; gap: 6px">
+
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #E3EAF7; color: #234786">Técnica</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.15">Projeto: agente em produção</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4E57">Levar um agente do protótipo ao uso diário.</p>
+</div>
+<ul style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #ECE8E0; padding-top: 12px; flex-grow: 1">
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">8.1</span><span>Arquitetura e implantação</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">8.2</span><span>Observabilidade e logs</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">8.3</span><span>Plano de incidentes</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">8.4</span><span>Melhoria contínua com evals</span></li>
+
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.35"><span style="color: #8A8E96; font-variant-numeric: tabular-nums; min-width: 26px">8.5</span><span>Apresentar resultados ao negócio</span></li>
+
+</ul>
+<div style="background: #17191E; color: #F6F4EF; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B0F5">Entrega</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 500">Um agente em produção, medido e seguro</span>
+</div>
+</article>
+
+</section>
+
+<section style="background: #17191E; color: #F6F4EF; border-radius: 16px; padding: 26px 32px; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Do protótipo à produção</h3>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px">
+
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 3px solid #7B6FE0; padding-top: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #B9B0F5">01</span>
+<span style="font-size: 17px; font-weight: 600">Prototipar</span>
+<span style="font-size: 13px; line-height: 1.4; color: #C9CCD2">Prompt e ferramentas mínimos.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 3px solid #7B6FE0; padding-top: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #B9B0F5">02</span>
+<span style="font-size: 17px; font-weight: 600">Medir</span>
+<span style="font-size: 13px; line-height: 1.4; color: #C9CCD2">Evals antes de otimizar.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 3px solid #7B6FE0; padding-top: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #B9B0F5">03</span>
+<span style="font-size: 17px; font-weight: 600">Proteger</span>
+<span style="font-size: 13px; line-height: 1.4; color: #C9CCD2">Segurança e limites.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 3px solid #7B6FE0; padding-top: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #B9B0F5">04</span>
+<span style="font-size: 17px; font-weight: 600">Otimizar</span>
+<span style="font-size: 13px; line-height: 1.4; color: #C9CCD2">Modelo, cache e lote.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 3px solid #7B6FE0; padding-top: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #B9B0F5">05</span>
+<span style="font-size: 17px; font-weight: 600">Implantar</span>
+<span style="font-size: 13px; line-height: 1.4; color: #C9CCD2">Logs, alertas e aprovações.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 3px solid #7B6FE0; padding-top: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #B9B0F5">06</span>
+<span style="font-size: 17px; font-weight: 600">Evoluir</span>
+<span style="font-size: 13px; line-height: 1.4; color: #C9CCD2">Cada falha vira um teste.</span>
+</div>
+
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Anatomia de um prompt de sistema</h3>
+<ul style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4">
+<li><b>Identidade</b> · papel e público</li>
+<li><b>Objetivo</b> · o que é sucesso</li>
+<li><b>Regras</b> · limites e prioridades</li>
+<li><b>Ferramentas</b> · quando usar cada uma</li>
+<li><b>Formato</b> · estrutura da saída</li>
+</ul>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #4A4E57; background: #F6F4EF; border-radius: 8px; padding: 10px 12px">“Você é o agente de conciliação. Consulte o SAP antes de concluir. Nunca altere lançamentos: proponha e peça aprovação.”</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Recursos que você vai usar</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+
+<div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid #ECE8E0; border-radius: 8px; padding: 8px 10px">
+<span style="font-size: 14px; font-weight: 600">Messages API</span>
+<span style="font-size: 12px; line-height: 1.35; color: #5B5F68">A base de tudo</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid #ECE8E0; border-radius: 8px; padding: 8px 10px">
+<span style="font-size: 14px; font-weight: 600">Tool use</span>
+<span style="font-size: 12px; line-height: 1.35; color: #5B5F68">Ações em sistemas</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid #ECE8E0; border-radius: 8px; padding: 8px 10px">
+<span style="font-size: 14px; font-weight: 600">MCP</span>
+<span style="font-size: 12px; line-height: 1.35; color: #5B5F68">Integrações padronizadas</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid #ECE8E0; border-radius: 8px; padding: 8px 10px">
+<span style="font-size: 14px; font-weight: 600">Agent SDK</span>
+<span style="font-size: 12px; line-height: 1.35; color: #5B5F68">Agentes completos</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid #ECE8E0; border-radius: 8px; padding: 8px 10px">
+<span style="font-size: 14px; font-weight: 600">Saídas estruturadas</span>
+<span style="font-size: 12px; line-height: 1.35; color: #5B5F68">JSON confiável</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid #ECE8E0; border-radius: 8px; padding: 8px 10px">
+<span style="font-size: 14px; font-weight: 600">Cache de prompt</span>
+<span style="font-size: 12px; line-height: 1.35; color: #5B5F68">Menos custo e latência</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid #ECE8E0; border-radius: 8px; padding: 8px 10px">
+<span style="font-size: 14px; font-weight: 600">Batch</span>
+<span style="font-size: 12px; line-height: 1.35; color: #5B5F68">Grande volume, menor custo</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid #ECE8E0; border-radius: 8px; padding: 8px 10px">
+<span style="font-size: 14px; font-weight: 600">Evals</span>
+<span style="font-size: 12px; line-height: 1.35; color: #5B5F68">Qualidade medida</span>
+</div>
+
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Antes de ir para produção</h3>
+<ul style="display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.4">
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M20 6 9 17l-5-5"></path></svg><span>As evals passam acima da meta?</span></li>
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M20 6 9 17l-5-5"></path></svg><span>Ações irreversíveis pedem aprovação?</span></li>
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M20 6 9 17l-5-5"></path></svg><span>Conteúdo externo é tratado como dado, não como ordem?</span></li>
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M20 6 9 17l-5-5"></path></svg><span>O custo por tarefa cabe no orçamento?</span></li>
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M20 6 9 17l-5-5"></path></svg><span>Os logs permitem refazer cada decisão?</span></li>
+
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Erros comuns</h3>
+<ul style="display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.4">
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A3FA8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>Agente onde um script resolve</span></li>
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A3FA8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>Otimizar sem medir antes</span></li>
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A3FA8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>Ferramentas vagas ou sobrepostas</span></li>
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A3FA8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>Confiar em texto vindo de fora</span></li>
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A3FA8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>Permissões amplas demais</span></li>
+
+<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A3FA8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>Ir para produção sem logs</span></li>
+
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3DFD6; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Arquitetura de um agente</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4">
+
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 99px; background: #E3EAF7; color: #234786; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</span><span>Entrada: pedido, evento ou agenda</span></li>
+
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 99px; background: #E3EAF7; color: #234786; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</span><span>Contexto: prompt de sistema e memória</span></li>
+
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 99px; background: #E3EAF7; color: #234786; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</span><span>Planejamento pelo modelo</span></li>
+
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 99px; background: #E3EAF7; color: #234786; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">4</span><span>Ações via ferramentas e MCP</span></li>
+
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 99px; background: #E3EAF7; color: #234786; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">5</span><span>Verificação e aprovação humana</span></li>
+
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 99px; background: #E3EAF7; color: #234786; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">6</span><span>Saída, logs e métricas</span></li>
+
+</ol>
+</div>
+
+<div style="background: #4A3FA8; color: #FFFFFF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700">Projeto do nível</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Transforme a ferramenta do Nível 2 num agente: ele recebe o pedido, consulta os sistemas, executa e reporta, com evals, logs e aprovação humana nas etapas críticas.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; font-weight: 600">Critério de sucesso: as métricas mostram ganho real e toda ação fica registrada.</p>
+</div>
+</section>
+
+<footer style="display: flex; justify-content: space-between; border-top: 1px solid #D9D4C9; padding-top: 16px; font-size: 13px; color: #5B5F68">
+<span>Ritmo sugerido: 1 módulo a cada 1 ou 2 semanas</span>
+<span>Pré-requisito: Nível 2 + Python ou JavaScript básico</span>
+</footer>
+
+</div>
+</body>
+</html>
